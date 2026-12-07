@@ -1,0 +1,67 @@
+# CareerAI Render Staging Blueprint (Preparation Only — Do Not Deploy Publicly)
+# Backend: Docker Web Service | Frontend: Static Site | Database: Render PostgreSQL (same region)
+
+services:
+  - type: web
+    name: careerai-api-staging
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: ALLOW_DEMO_MODE
+        value: "false"
+      - key: ALLOW_UNVERIFIED_PASSWORD_RESET
+        value: "false"
+      - key: ENABLE_HSTS
+        value: "true"
+      - key: LOG_FORMAT
+        value: json
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: careerai-staging-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: MODEL_VERSION
+        value: rf-v2.1
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: TRUSTED_PROXY_IPS
+        value: "127.0.0.1,::1,10.0.0.0/8,100.64.0.0/10,172.16.0.0/12"
+      - key: FORWARDED_ALLOW_IPS
+        value: "127.0.0.1,10.0.0.0/8,100.64.0.0/10,172.16.0.0/12"
+      - key: ADMIN_BOOTSTRAP_EMAIL
+        sync: false
+      - key: ADMIN_BOOTSTRAP_PASSWORD
+        sync: false
+
+  - type: web
+    name: careerai-web-staging
+    runtime: static
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
+
+databases:
+  - name: careerai-staging-db
+    plan: free
+    databaseName: careerai
+    user: careerai_user

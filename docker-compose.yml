@@ -1,0 +1,55 @@
+# Managed PostgreSQL + Persistent Storage Production Reference Stack for CareerAI
+# Local development defaults to SQLite (backend/data/careerai.db) and does NOT require Docker.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: careerai
+      POSTGRES_USER: careerai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set strong POSTGRES_PASSWORD before starting}
+    volumes:
+      - careerai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U careerai -d careerai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: production
+      ALLOW_DEMO_MODE: "false"
+      ALLOW_UNVERIFIED_PASSWORD_RESET: "false"
+      DATABASE_URL: postgresql+psycopg://careerai:${POSTGRES_PASSWORD}@postgres:5432/careerai
+      JWT_SECRET: ${JWT_SECRET:?Set 48+ char random JWT_SECRET}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set explicit HTTPS origin}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:?Set explicit backend hostnames}
+      TRUSTED_PROXY_IPS: ${TRUSTED_PROXY_IPS:-127.0.0.1,::1,172.16.0.0/12}
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-admin@guidance.edu}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:?Set strong 12+ char bootstrap password}
+      BACKUP_DIR: /backups
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+      LOG_FORMAT: json
+      ENABLE_HSTS: "true"
+    ports:
+      - "8001:8001"
+    volumes:
+      - careerai_backups:/backups
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  careerai_pgdata:
+  careerai_backups:

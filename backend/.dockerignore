@@ -1,0 +1,24 @@
+# Exclude local environments, secrets, SQLite databases, backups, and test artifacts from Docker image
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.git/
+.gitignore
+
+# Never copy local secrets or overrides
+.env
+.env.*
+!.env.example
+
+# Never bake local SQLite databases, WAL/SHM files, locks, or backups into the image
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/.db_init.lock
+backups/
+
+# Exclude test suite from runtime image
+tests/

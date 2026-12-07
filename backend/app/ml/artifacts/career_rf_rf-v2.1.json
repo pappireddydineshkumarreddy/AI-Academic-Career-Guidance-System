@@ -1,0 +1,272 @@
+{
+  "model_version": "rf-v2.1",
+  "classifier": "Scikit-Learn RandomForestClassifier (n_estimators=200)",
+  "training_samples": 4800,
+  "train_split_samples": 3840,
+  "test_samples": 960,
+  "feature_count": 21,
+  "test_accuracy": 97.81,
+  "macro_precision": 97.82,
+  "macro_recall": 97.81,
+  "macro_f1": 97.81,
+  "cv_5fold_accuracy": 97.73,
+  "classes": [
+    "ai-ml-engineer",
+    "business-analyst",
+    "civil-engineer",
+    "cloud-engineer",
+    "cybersecurity-specialist",
+    "data-analyst",
+    "data-scientist",
+    "electronics-engineer",
+    "finance-professional",
+    "healthcare-professional",
+    "mechanical-engineer",
+    "software-developer"
+  ],
+  "per_class_metrics": {
+    "ai-ml-engineer": {
+      "precision": 97.47,
+      "recall": 96.25,
+      "f1_score": 96.86,
+      "support": 80
+    },
+    "business-analyst": {
+      "precision": 98.75,
+      "recall": 98.75,
+      "f1_score": 98.75,
+      "support": 80
+    },
+    "civil-engineer": {
+      "precision": 98.75,
+      "recall": 98.75,
+      "f1_score": 98.75,
+      "support": 80
+    },
+    "cloud-engineer": {
+      "precision": 96.25,
+      "recall": 96.25,
+      "f1_score": 96.25,
+      "support": 80
+    },
+    "cybersecurity-specialist": {
+      "precision": 97.44,
+      "recall": 95.0,
+      "f1_score": 96.2,
+      "support": 80
+    },
+    "data-analyst": {
+      "precision": 98.75,
+      "recall": 98.75,
+      "f1_score": 98.75,
+      "support": 80
+    },
+    "data-scientist": {
+      "precision": 96.3,
+      "recall": 97.5,
+      "f1_score": 96.89,
+      "support": 80
+    },
+    "electronics-engineer": {
+      "precision": 97.47,
+      "recall": 96.25,
+      "f1_score": 96.86,
+      "support": 80
+    },
+    "finance-professional": {
+      "precision": 98.77,
+      "recall": 100.0,
+      "f1_score": 99.38,
+      "support": 80
+    },
+    "healthcare-professional": {
+      "precision": 100.0,
+      "recall": 100.0,
+      "f1_score": 100.0,
+      "support": 80
+    },
+    "mechanical-engineer": {
+      "precision": 95.18,
+      "recall": 98.75,
+      "f1_score": 96.93,
+      "support": 80
+    },
+    "software-developer": {
+      "precision": 98.73,
+      "recall": 97.5,
+      "f1_score": 98.11,
+      "support": 80
+    }
+  },
+  "confusion_matrix": [
+    [
+      77,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      79,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      79,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      77,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      76,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      79,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      78,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      77,
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      80,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      80,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      79,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      78
+    ]
+  ],
+  "dataset_limitations": "Trained on 4,800 synthetic balanced aptitude records calibrated around Indian academic streams (MPC/BiPC/MEC/CEC). Predictions reflect statistical pattern similarity and should be combined with counselor review."
+}
